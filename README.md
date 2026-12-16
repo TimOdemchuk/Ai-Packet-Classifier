@@ -3,6 +3,9 @@ A simple PyTorch neural network that was trained on KDD Cup 99 network traffic d
 
 # How to run it
 ```bash
-pip install torch pandas scikit-learn
+pip install -r requirements.txt
 python main.py
 ```
+
+## Demo
+![Demo](screenshot.png)

@@ -26,7 +26,7 @@ def main():
     model.eval()
     print("\n--- SAMPLE PACKETS ---")
 
-    tests = 40
+    tests = 20
     correctAnswers = 0
 
     for i in range(tests):
@@ -46,6 +46,6 @@ def main():
             correctAnswers +=1
         print(f"Packet {i+1} | AI Guess: {guessText} | Real Answer: {realText}")
 
-    print(f"QUIZ COMPLETE: {correctAnswers}/{tests}")
+    print(f"QUIZ COMPLETE: {correctAnswers}/{tests} ")
 if __name__ == "__main__":
     main()
