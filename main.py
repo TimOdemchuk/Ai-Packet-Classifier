@@ -20,7 +20,7 @@ def main():
     model = packetClassifier(inputSize).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
 
-    trainModel(model, optimizer, trainX, trainY, testX, testY, passes=60)
+    trainModel(model, optimizer, trainX, trainY, testX, testY, passes=250)
 
     # small quiz for us to test 
     model.eval()

@@ -16,7 +16,7 @@ def trainModel(model, optimizer, trainX, trainY, testX, testY, passes=15):
         optimizer.step()
 
         # every 3 passes we will run a quiz to test accuracy
-        if (passing+1) % 3 == 0 or passing == passes -1:
+        if (passing+1) % 20 == 0 or passing == passes -1:
             model.eval() # put it into a testing mode
 
             with torch.no_grad(): # we dont want to track gradients during testing

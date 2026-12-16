@@ -1,29 +1,16 @@
 import torch
 import pandas 
-from sklearn.datasets import fetch_kddcup99
+from datasets import load_dataset
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 def prepareData():
     print("GETTING DATASET")
-    data = fetch_kddcup99(percent10=False, as_frame=True) # download network traffic dataset
-    dataFrame = data.frame
+    dataFrame = load_dataset("Mireu-Lab/UNSW-NB15", split="train").to_pandas()
 
-    rawLabels = dataFrame["labels"]
-    labels = []
-
-    for label in rawLabels:
-        if label == b"normal.":
-            labels.append(0) # safe (normal traffic)
-        else:
-            labels.append(1) # attack (dos, port scanning, etcc...)
-
-    # remove answers so the ai doesnt see answers during test (NO CHEATING!!!)
-
-    features = dataFrame.drop(columns=["labels"])
-    # turn colums like tcp, udp into 0/1 colums (protocol="tcp"->protocol=1)
-    textCols = ["protocol_type", "service", "flag"]
-    features = pandas.get_dummies(features, columns=textCols)
+    labels = dataFrame["label"].tolist() # we will make 0 (normal) and 1 (attack)
+    features = dataFrame.drop(columns=["label", "attack_cat"], errors="ignore") # hide the label and attack_cat so ai doesnt see the answers
+    features = pandas.get_dummies(features) # convert text columns to 0/1 columns
     features = features.astype(float)
 
     # we will split 80% study data and 20% quiz like to test if the ai leanrs and not just memorise
