@@ -5,7 +5,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 
 def prepareData():
-    data = fetch_kddcup99(percent10=True, as_frame=True) # download network traffic dataset
+    print("GETTING DATASET")
+    data = fetch_kddcup99(percent10=False, as_frame=True) # download network traffic dataset
     dataFrame = data.frame
 
     rawLabels = dataFrame["labels"]
@@ -26,7 +27,7 @@ def prepareData():
     features = features.astype(float)
 
     # we will split 80% study data and 20% quiz like to test if the ai leanrs and not just memorise
-    trainX, testX, trainY, testY = train_test_split(features,labels,test_size=0.2,random_state=42) # so we make sure it shuffles the same way everytime
+    trainX, testX, trainY, testY = train_test_split(features,labels,test_size=0.2,random_state=42, ) # so we make sure it shuffles the same way everytime
 
     # balance all numbers around 0 (so big bytes dont drown out small numbers)
     scaler = StandardScaler()

@@ -6,11 +6,11 @@ class packetClassifier(nn.Module):
         super().__init__()
 
         self.net = nn.Sequential(
-            nn.Linear(inputSize, 64), # we will take all packet features and make them around 64
+            nn.Linear(inputSize, 128), # we will take all packet features and make them around 128
             nn.ReLU(), # lets ai learn from non straight line patterns
-            nn.Linear(64, 32), # shrink 64 to 32
+            nn.Linear(128, 64), # shrink 128 to 64
             nn.ReLU(),
-            nn.Linear(32, 2), # give 2 scores (logit) aka score for normal and attack
+            nn.Linear(64,2), # give 2 scores (logit) aka score for normal and attack
         )
 
     def forward(self,x):

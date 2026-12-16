@@ -20,7 +20,25 @@ def main():
     model = packetClassifier(inputSize).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
 
-    trainModel(model, optimizer, trainX, trainY, testX, testY, passes=30)
+    trainModel(model, optimizer, trainX, trainY, testX, testY, passes=60)
+
+    # small quiz for us to test 
+    model.eval()
+    print("\n--- SAMPLE PACKETS ---")
+
+    for i in range(40):
+        # Pick 1 random packet index from testX
+        idx = torch.randint(0, len(testX), (1,)).item()
+        packet = testX[idx:idx +1]
+        realAnswer = testY[idx].item()
+
+        # Ask the AI to guess 
+        with torch.no_grad():
+            guess = torch.argmax(model(packet), dim=1).item()
+
+        guessText = "ATTACK" if guess == 1 else "Normal"
+        realText = "ATTACK" if realAnswer == 1 else "Normal"
+        print(f"Packet {i+1} | AI Guess: {guessText} | Real Answer: {realText}")
     
 if __name__ == "__main__":
     main()
