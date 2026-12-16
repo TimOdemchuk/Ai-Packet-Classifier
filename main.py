@@ -26,7 +26,10 @@ def main():
     model.eval()
     print("\n--- SAMPLE PACKETS ---")
 
-    for i in range(40):
+    tests = 40
+    correctAnswers = 0
+
+    for i in range(tests):
         # Pick 1 random packet index from testX
         idx = torch.randint(0, len(testX), (1,)).item()
         packet = testX[idx:idx +1]
@@ -38,7 +41,11 @@ def main():
 
         guessText = "ATTACK" if guess == 1 else "Normal"
         realText = "ATTACK" if realAnswer == 1 else "Normal"
+
+        if guess == realAnswer:
+            correctAnswers +=1
         print(f"Packet {i+1} | AI Guess: {guessText} | Real Answer: {realText}")
-    
+
+    print(f"QUIZ COMPLETE: {correctAnswers}/{tests}")
 if __name__ == "__main__":
     main()
