@@ -20,7 +20,10 @@ def prepareData():
     # remove answers so the ai doesnt see answers during test (NO CHEATING!!!)
 
     features = dataFrame.drop(columns=["labels"])
-    features = pandas.get_dummies(features) # turn colums like tcp, udp into 0/1 colums (protocol="tcp"->protocol=1)
+    # turn colums like tcp, udp into 0/1 colums (protocol="tcp"->protocol=1)
+    textCols = ["protocol_type", "service", "flag"]
+    features = pandas.get_dummies(features, columns=textCols)
+    features = features.astype(float)
 
     # we will split 80% study data and 20% quiz like to test if the ai leanrs and not just memorise
     trainX, testX, trainY, testY = train_test_split(features,labels,test_size=0.2,random_state=42) # so we make sure it shuffles the same way everytime
