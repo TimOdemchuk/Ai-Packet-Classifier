@@ -9,7 +9,7 @@ def prepareData():
     dataFrame = load_dataset("Mireu-Lab/UNSW-NB15", split="train").to_pandas()
 
     labels = dataFrame["label"].tolist() # we will make 0 (normal) and 1 (attack)
-    features = dataFrame.drop(columns=["label", "attack_cat"], errors="ignore") # hide the label and attack_cat so ai doesnt see the answers
+    features = dataFrame.drop(columns=["id", "label", "attack_cat"], errors="ignore") # hide the label and attack_cat so ai doesnt see the answers
     features = pandas.get_dummies(features) # convert text columns to 0/1 columns
     features = features.astype(float)
 

@@ -1,5 +1,5 @@
 # AI Packet Classifier
-A simple PyTorch neural network that was trained on UNSW-NB15 network traffic dataset to detect normal traffic vs network attacks (Like DoS and port scans) with around 99.6% test accuracy.
+A simple PyTorch neural network that was trained on UNSW-NB15 network traffic dataset to detect normal traffic vs network attacks (Like DoS and port scans) with around 96.54% test accuracy.
 
 # How to run it
 ```bash
